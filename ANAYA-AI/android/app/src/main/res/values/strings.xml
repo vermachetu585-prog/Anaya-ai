@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ANAYA AI</string>
+    <string name="chat_hint">Message ANAYA…</string>
+    <string name="model_status">Gemini 3.8 Multi-modal Active</string>
+    <string name="persona_balanced">Balanced</string>
+    <string name="persona_architect">Architect</string>
+    <string name="persona_creative">Creative</string>
+    <string name="persona_concise">Brief</string>
+</resources>

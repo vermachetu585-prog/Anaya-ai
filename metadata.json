@@ -1,0 +1,12 @@
+{
+  "name": "ANAYA-AI",
+  "description": "ANAYA-AI: Adaptive Next-Gen Artificial Intelligence Assistant with Multi-Modal Vision, Voice Synthesis, Web & Android Studio Architecture.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

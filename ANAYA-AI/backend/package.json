@@ -1,0 +1,27 @@
+{
+  "name": "anaya-ai-backend",
+  "version": "1.0.0",
+  "description": "ANAYA-AI Core Backend Engine with Gemini 3.8 Multi-modal, Speech Synthesis, and Transcription Services",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "gemini",
+    "anaya-ai",
+    "tts",
+    "speech",
+    "vision",
+    "android-backend"
+  ],
+  "author": "ANAYA Systems",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

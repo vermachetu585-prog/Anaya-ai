@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANAYA-AI | Adaptive Neural Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-avatar">
+          <div class="avatar-ring"></div>
+          <span class="avatar-core">A</span>
+        </div>
+        <div class="brand-text">
+          <h1>ANAYA<span>.AI</span></h1>
+          <p class="status-indicator"><span class="dot"></span> Online & Listening</p>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <label>Persona Mode</label>
+        <div class="persona-selector">
+          <button class="persona-btn active" data-persona="balanced">
+            <span class="icon">✨</span>
+            <div class="btn-text">
+              <strong>Balanced Companion</strong>
+              <small>Empathetic & resourceful</small>
+            </div>
+          </button>
+          <button class="persona-btn" data-persona="architect">
+            <span class="icon">⚡</span>
+            <div class="btn-text">
+              <strong>Tech Architect</strong>
+              <small>Code, systems & mobile</small>
+            </div>
+          </button>
+          <button class="persona-btn" data-persona="creative">
+            <span class="icon">🎨</span>
+            <div class="btn-text">
+              <strong>Creative Muse</strong>
+              <small>Ideation, design & stories</small>
+            </div>
+          </button>
+          <button class="persona-btn" data-persona="concise">
+            <span class="icon">🎯</span>
+            <div class="btn-text">
+              <strong>Executive Brief</strong>
+              <small>Terse & high-impact</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <label>Voice Synthesis</label>
+        <div class="voice-picker">
+          <select id="voiceSelect">
+            <option value="Kore" selected>Kore (Warm & Natural)</option>
+            <option value="Zephyr">Zephyr (Modern & Energetic)</option>
+            <option value="Puck">Puck (Playful & Quick)</option>
+            <option value="Fenrir">Fenrir (Deep & Authoritative)</option>
+            <option value="Charon">Charon (Calm & Reflective)</option>
+          </select>
+          <button id="testVoiceBtn" class="secondary-btn">Test Voice</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="system-stats">
+          <div class="stat-pill"><span class="badge">Model</span> Gemini 3.8 Flash</div>
+          <div class="stat-pill"><span class="badge">TTS</span> 3.8 Lite TTS</div>
+        </div>
+        <button id="clearChatBtn" class="danger-btn">Clear Conversation</button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-workspace">
+      <!-- Top Bar -->
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="pulse-indicator">
+            <span class="pulse-wave"></span>
+            <span class="pulse-dot"></span>
+          </div>
+          <div>
+            <h2>ANAYA Neural Core</h2>
+            <span class="subtitle" id="currentPersonaLabel">Active: Balanced Companion</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="autoVoiceToggle" class="toggle-btn active" title="Automatically speak responses">
+            <span class="toggle-icon">🔊</span> Auto-Speak: <span id="autoVoiceStatus">ON</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Message Stream -->
+      <section class="messages-container" id="messagesContainer">
+        <!-- Welcome Card -->
+        <div class="welcome-card">
+          <div class="welcome-orb"></div>
+          <h3>Greetings. I am ANAYA.</h3>
+          <p>Your multi-modal intelligence partner. I can converse in real time, analyze attached imagery, synthesize lifelike speech, and generate production code for Web and Android.</p>
+          <div class="quick-prompts">
+            <button class="quick-chip" data-prompt="Analyze the architecture of our Android + Node.js setup and summarize key advantages.">🏗️ Architecture Overview</button>
+            <button class="quick-chip" data-prompt="Write a clean Kotlin Jetpack Compose composable for a sleek chat bubble with copy-to-clipboard.">📱 Jetpack Compose Code</button>
+            <button class="quick-chip" data-prompt="Explain quantum computing principles with a crisp everyday analogy.">🔬 Quantum Computing Analogy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Floating Audio Visualizer -->
+      <div class="audio-visualizer-bar" id="audioVisualizerBar" style="display: none;">
+        <span class="viz-label">ANAYA Speaking</span>
+        <div class="wave-bars">
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+          <div class="bar"></div>
+        </div>
+        <button id="stopAudioBtn" class="stop-btn">Stop</button>
+      </div>
+
+      <!-- Input Deck -->
+      <footer class="input-deck">
+        <!-- Image Preview Thumbnail -->
+        <div class="image-preview-tray" id="imagePreviewTray" style="display: none;">
+          <div class="thumb-wrapper">
+            <img id="imagePreviewImg" src="" alt="Preview">
+            <button id="removeImageBtn" class="thumb-close">×</button>
+          </div>
+          <span class="thumb-label">Image attached for multi-modal reasoning</span>
+        </div>
+
+        <div class="input-row">
+          <!-- Attachment Button -->
+          <label class="attach-btn" title="Upload image or screenshot">
+            <input type="file" id="imageUploadInput" accept="image/*" style="display: none;">
+            <span>📷</span>
+          </label>
+
+          <!-- Voice Mic Input -->
+          <button id="micBtn" class="mic-btn" title="Speak to ANAYA">
+            <span class="mic-icon">🎙️</span>
+          </button>
+
+          <!-- Text Area -->
+          <textarea id="promptInput" placeholder="Message ANAYA or attach an image... (Shift+Enter for newline)" rows="1"></textarea>
+
+          <!-- Send Button -->
+          <button id="sendBtn" class="send-btn" title="Send message">
+            <span>🚀</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
